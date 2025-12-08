@@ -49,7 +49,6 @@ void make_board(int user[5][5]) //function for generating board
 
 void display(int user[5][5]) //function for displaying board
 {
-    printf("Your bingo board: \n");
     for (int i = 0; i < 5; i++) {
         for (int j = 0; j < 5; j++) 
         {
@@ -76,7 +75,6 @@ int check(int user[5][5])  //checking for bingo combination
             }
             if(counth==5) //if counth is 5 that means one bingo combination
                 countu++;
-
             counth=0;
 
             //loop for checking vertical combinations
@@ -114,14 +112,14 @@ int main()
 {
     srand(time(NULL));
     int n, choice;
-    printf("Welcome to BINGO!!");
-    printf("\nEnter the number of players who wants to play(1-5): ");
+    printf("\n=============Welcome to BINGO!!=============");
+    printf("\nEnter the number of players who wants to play(2-5): ");
     scanf("%d", &n);
     player p[n];
 
     //only 2-5 players can play at a time
     if(n>=6 && n<=1)
-        printf("Enter 5 or less players");
+        printf("============Enter 2-5 players===========");
     else
     {
         //making board for each player and storing it in struct
@@ -130,10 +128,10 @@ int main()
             make_board(p[i].board);
         }
 
-        printf("Game Start....");
+        printf("\nGame Start....");
         printf("\nPass the screen to player 1.");
         getchar();
-        printf("\nPress enter to begin.");
+        printf("\nPress enter to begin...");
         getchar();
 
         //main loop which runs untill a player wins
@@ -142,8 +140,9 @@ int main()
             for(int i=0; i<n; i++)
             {
                 display(p[i].board);
-                printf("Player %d: Enter your number:-", i+1);
+                printf("\nPlayer %d: Enter your number:-  ", i+1);
                 scanf("%d", &choice);
+                printf("\n");
 
                 //loop for crossing out the entered number in each players board
                 for(int l=0; l<n; l++)
@@ -161,10 +160,17 @@ int main()
                     p[l].count=check(p[l].board);
                     if(p[l].count>=5)
                     {
-                        printf("BINGO. Player %d is the winner", l+1);
-                        printf("winner's board: \n");
+                        printf("================================\n");
+                        printf("            BINGO!\n");
+                        printf("================================\n");
+                        printf("Player %d is the winner", l+1);
+                        printf("\nWinner's board: \n");
                         display(p[l].board);
-                        printf("\nexiting the game");
+                        printf("\n========Exiting The Game========");
+
+                        int c;
+                        while ((c = getchar()) != '\n') {} //for clearing any buffers before closing the program
+                        getchar(); // only close the program when user clicks enter
                         exit(1);
                     }
                 }
